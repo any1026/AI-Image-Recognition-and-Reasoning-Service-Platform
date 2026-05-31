@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      AIIR_DATA_DIR: /app/data
+      AIIR_DATABASE_PATH: /app/data/platform.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data:/app/data
+
+  streamlit:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: streamlit run frontend/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      AIIR_API_BASE_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    volumes:
+      - ../data:/app/data

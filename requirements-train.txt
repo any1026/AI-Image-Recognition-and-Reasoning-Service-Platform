@@ -1,0 +1,5 @@
+-r requirements.txt
+ultralytics>=8.2,<9.0
+torch>=2.3,<3.0
+torchvision>=0.18,<1.0
+tensorboard>=2.16,<3.0
