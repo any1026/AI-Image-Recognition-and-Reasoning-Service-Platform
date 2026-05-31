@@ -77,6 +77,3 @@ docker compose -f deploy/docker-compose.yml up --build
 pytest
 ```
 
-## 备注
-
-`data/` 和 `OPERATION_LOG_LOCAL.md` 是本地运行/检查文件，不会推送到 GitHub。
